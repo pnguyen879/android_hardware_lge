@@ -53,7 +53,7 @@ static int lge_amplifier_is_speaker(uint32_t snd_device) {
     return speaker;
 }
 
-int lge_amplifier_start_feedback(amplifier_device_t* device, uint32_t snd_device) {
+static int lge_amplifier_start_feedback(amplifier_device_t* device, uint32_t snd_device) {
     lge_amplifier_device_t* lge_amplifier = (lge_amplifier_device_t*)device;
     int pcm_dev_tx_id = 0, rc = 0;
     struct pcm_config pcm_config_lge_amplifier = {
@@ -129,7 +129,7 @@ error:
     return rc;
 }
 
-void lge_amplifier_stop_feedback(amplifier_device_t* device, uint32_t snd_device) {
+static void lge_amplifier_stop_feedback(amplifier_device_t* device, uint32_t snd_device) {
     lge_amplifier_device_t* lge_amplifier = (lge_amplifier_device_t*)device;
 
     if (!lge_amplifier) {
