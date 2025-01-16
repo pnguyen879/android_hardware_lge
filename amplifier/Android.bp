@@ -1,0 +1,90 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_config_module_type {
+    name: "lge_audio_amplifier_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "lge_audio_amplifier",
+    bool_variables: [
+        "audio_feature_enabled_ext_amplifier",
+        "board_lge_has_ext_amplifier",
+        "board_lge_has_hifi_quad_dac",
+    ],
+    value_variables: [
+        "target_dac_plugin_include_dir",
+    ],
+    properties: [
+        "cflags",
+        "enabled",
+        "include_dirs",
+    ],
+}
+
+lge_audio_amplifier_cc_defaults {
+    name: "audio_amplifier_lge_defaults",
+    enabled: false,
+
+    soong_config_variables: {
+        audio_feature_enabled_ext_amplifier: {
+            enabled: true,
+        },
+        board_lge_has_hifi_quad_dac: {
+            cflags: ["-DSUPPORT_HIFI_QUAD_DAC"] + select(
+                soong_config_variable("ANDROID", "target_board_platform"),
+                {
+                    "msm8996": ["-DTARGET_LEGACY_UM"],
+                    "msm8998": ["-DTARGET_LEGACY_UM"],
+                    default: [],
+                }
+            ),
+        },
+        board_lge_has_ext_amplifier: {
+            cflags: ["-DSUPPORT_EXT_AMPLIFIER"],
+        },
+        target_dac_plugin_include_dir: {
+            include_dirs: ["%s"],
+        },
+    },
+}
+
+cc_library_shared {
+    name: "audio_amplifier.lge",
+    defaults: ["audio_amplifier_lge_defaults"],
+    relative_install_path: "hw",
+    vendor: true,
+    owner: "qti",
+
+    srcs: [
+        "amplifier.c",
+    ],
+
+    include_dirs: [
+        "hardware/lge/amplifier/include",
+        "external/tinyalsa/include",
+        "external/tinycompress/include",
+        "system/media/audio_route/include",
+        "system/media/audio_utils/include",
+    ] + select(soong_config_variable("ANDROID", "target_board_platform"), {
+        "kona": [
+            "hardware/qcom-caf/sm8250/audio/hal",
+            "hardware/qcom-caf/sm8250/audio/hal/audio_extn",
+            "hardware/qcom-caf/sm8250/audio/hal/msm8974",
+        ],
+        default: [],
+    }),
+
+    header_libs: [
+        "libhardware_headers",
+        "qti_kernel_headers",
+    ],
+
+    shared_libs: [
+        "libaudioroute",
+        "libcutils",
+        "libdl",
+        "liblog",
+        "libtinyalsa",
+    ],
+}

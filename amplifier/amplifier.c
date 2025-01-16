@@ -1,13 +1,13 @@
 /*
- * Copyright (C) 2015 The CyanogenMod Open Source Project
- * Copyright (C) 2024 The LineageOS Project
- *
+ * SPDX-FileCopyrightText: 2015 The CyanogenMod Project
+ * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
 
 #define LOG_TAG "lge_amplifier"
 #define LOG_NDEBUG 0
 
+#include <dlfcn.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <sys/types.h>
@@ -19,7 +19,6 @@
 #include <hardware/audio_amplifier.h>
 #include <hardware/hardware.h>
 
-#include "audio_hw.h"
 #include "platform.h"
 #include "platform_api.h"
 
@@ -30,6 +29,16 @@ typedef struct lge_amplifier_device {
     struct audio_device* adev;
     struct audio_usecase* usecase_tx;
     struct pcm* pcm_out;
+    typeof(enable_snd_device)* enable_snd_device;
+    typeof(enable_audio_route)* enable_audio_route;
+    typeof(disable_snd_device)* disable_snd_device;
+    typeof(disable_audio_route)* disable_audio_route;
+    typeof(platform_get_pcm_device_id)* platform_get_pcm_device_id;
+    typeof(get_usecase_from_list)* get_usecase_from_list;
+    typeof(platform_set_snd_device_backend)* platform_set_snd_device_backend;
+    typeof(audio_route_apply_and_update_path)* audio_route_apply_and_update_path;
+    typeof(select_devices)* select_devices;
+    typeof(compare_device_type)* compare_device_type;
     bool hifi_dac_enabled;
     bool hifi_dac_config_changed;
 } lge_amplifier_device_t;
@@ -87,11 +96,11 @@ static int lge_amplifier_start_feedback(amplifier_device_t* device, uint32_t snd
 #endif
 
     list_add_tail(&lge_amplifier->adev->usecase_list, &lge_amplifier->usecase_tx->list);
-    enable_snd_device(lge_amplifier->adev, lge_amplifier->usecase_tx->in_snd_device);
-    enable_audio_route(lge_amplifier->adev, lge_amplifier->usecase_tx);
+    lge_amplifier->enable_snd_device(lge_amplifier->adev, lge_amplifier->usecase_tx->in_snd_device);
+    lge_amplifier->enable_audio_route(lge_amplifier->adev, lge_amplifier->usecase_tx);
 
-    pcm_dev_tx_id = platform_get_pcm_device_id(lge_amplifier->usecase_tx->id,
-                                               lge_amplifier->usecase_tx->type);
+    pcm_dev_tx_id = lge_amplifier->platform_get_pcm_device_id(lge_amplifier->usecase_tx->id,
+                                                              lge_amplifier->usecase_tx->type);
     ALOGD("pcm_dev_tx_id = %d", pcm_dev_tx_id);
     if (pcm_dev_tx_id < 0) {
         ALOGE("%d: Invalid pcm device for usecase (%d)", __LINE__, lge_amplifier->usecase_tx->id);
@@ -122,8 +131,9 @@ error:
         lge_amplifier->pcm_out = NULL;
     }
     list_remove(&lge_amplifier->usecase_tx->list);
-    disable_snd_device(lge_amplifier->adev, lge_amplifier->usecase_tx->in_snd_device);
-    disable_audio_route(lge_amplifier->adev, lge_amplifier->usecase_tx);
+    lge_amplifier->disable_snd_device(lge_amplifier->adev,
+                                      lge_amplifier->usecase_tx->in_snd_device);
+    lge_amplifier->disable_audio_route(lge_amplifier->adev, lge_amplifier->usecase_tx);
     free(lge_amplifier->usecase_tx);
 
     return rc;
@@ -144,13 +154,13 @@ static void lge_amplifier_stop_feedback(amplifier_device_t* device, uint32_t snd
         lge_amplifier->pcm_out = NULL;
     }
 
-    disable_snd_device(lge_amplifier->adev, SND_DEVICE_IN_CAPTURE_VI_FEEDBACK);
+    lge_amplifier->disable_snd_device(lge_amplifier->adev, SND_DEVICE_IN_CAPTURE_VI_FEEDBACK);
 
     lge_amplifier->usecase_tx =
-            get_usecase_from_list(lge_amplifier->adev, USECASE_AUDIO_SPKR_CALIB_TX);
+            lge_amplifier->get_usecase_from_list(lge_amplifier->adev, USECASE_AUDIO_SPKR_CALIB_TX);
     if (lge_amplifier->usecase_tx) {
         list_remove(&lge_amplifier->usecase_tx->list);
-        disable_audio_route(lge_amplifier->adev, lge_amplifier->usecase_tx);
+        lge_amplifier->disable_audio_route(lge_amplifier->adev, lge_amplifier->usecase_tx);
         free(lge_amplifier->usecase_tx);
     }
     return;
@@ -201,18 +211,18 @@ static int lge_amplifier_set_output_devices(struct amplifier_device* device, uin
 
     // If DAC is currently not enabled, but the prop is set to true, change paths
     if (want_to_enable_hifi_dac) {
-        platform_set_snd_device_backend(SND_DEVICE_OUT_HEADPHONES, HIFI_DAC_BACKEND,
-                                        HIFI_DAC_INTERFACE);
-        audio_route_apply_and_update_path(lge_amplifier->adev->audio_route,
-                                          ESS_HIFI_MODE_MIXER_PATH);
+        lge_amplifier->platform_set_snd_device_backend(SND_DEVICE_OUT_HEADPHONES, HIFI_DAC_BACKEND,
+                                                       HIFI_DAC_INTERFACE);
+        lge_amplifier->audio_route_apply_and_update_path(lge_amplifier->adev->audio_route,
+                                                         ESS_HIFI_MODE_MIXER_PATH);
         lge_amplifier->hifi_dac_enabled = true;
     }
     // In all other cases, go back to normal state
     else {
-        platform_set_snd_device_backend(SND_DEVICE_OUT_HEADPHONES, DEFAULT_BACKEND,
-                                        DEFAULT_INTERFACE);
-        audio_route_apply_and_update_path(lge_amplifier->adev->audio_route,
-                                          ESS_BYPASS_MODE_MIXER_PATH);
+        lge_amplifier->platform_set_snd_device_backend(SND_DEVICE_OUT_HEADPHONES, DEFAULT_BACKEND,
+                                                       DEFAULT_INTERFACE);
+        lge_amplifier->audio_route_apply_and_update_path(lge_amplifier->adev->audio_route,
+                                                         ESS_BYPASS_MODE_MIXER_PATH);
         lge_amplifier->hifi_dac_enabled = false;
     }
     return 0;
@@ -284,7 +294,8 @@ static int lge_amplifier_set_parameters(struct amplifier_device* device, struct 
             // If this was triggered during playback, switch immediately!
             if (usecase->stream.out && (usecase->type == PCM_PLAYBACK) &&
 #ifndef TARGET_LEGACY_UM
-                compare_device_type(&usecase->device_list, AUDIO_DEVICE_OUT_WIRED_HEADPHONE)) {
+                lge_amplifier->compare_device_type(&usecase->device_list,
+                                                   AUDIO_DEVICE_OUT_WIRED_HEADPHONE)) {
 #else
                 (usecase->devices & AUDIO_DEVICE_OUT_WIRED_HEADPHONE)) {
 #endif
@@ -301,7 +312,7 @@ static int lge_amplifier_set_parameters(struct amplifier_device* device, struct 
                 lge_amplifier->hifi_dac_config_changed = true;
                 usecase->stream.out->stream_config_changed = true;
                 // Trigger a switch to Hi-Fi DAC
-                select_devices(lge_amplifier->adev, usecase->id);
+                lge_amplifier->select_devices(lge_amplifier->adev, usecase->id);
                 lge_amplifier->hifi_dac_config_changed = false;
                 usecase->stream.out->stream_config_changed = false;
                 goto done;
@@ -367,6 +378,36 @@ static int lge_amplifier_module_open(const hw_module_t* module, const char* name
 
     lge_amplifier->hifi_dac_enabled = false;
     lge_amplifier->hifi_dac_config_changed = false;
+
+#define LOAD_AHAL_SYMBOL(symbol)                                          \
+    do {                                                                  \
+        lge_amplifier->symbol = dlsym(RTLD_NEXT, #symbol);                \
+        if (lge_amplifier->symbol == NULL) {                              \
+            ALOGW("%s: %s not found (%s)", __func__, #symbol, dlerror()); \
+            free(lge_amplifier);                                          \
+            return -ENODEV;                                               \
+        }                                                                 \
+    } while (0)
+
+#ifdef SUPPORT_EXT_AMPLIFIER
+    LOAD_AHAL_SYMBOL(enable_snd_device);
+    LOAD_AHAL_SYMBOL(enable_audio_route);
+    LOAD_AHAL_SYMBOL(disable_snd_device);
+    LOAD_AHAL_SYMBOL(disable_audio_route);
+    LOAD_AHAL_SYMBOL(platform_get_pcm_device_id);
+    LOAD_AHAL_SYMBOL(get_usecase_from_list);
+#endif
+#ifdef SUPPORT_HIFI_QUAD_DAC
+    LOAD_AHAL_SYMBOL(platform_set_snd_device_backend);
+    LOAD_AHAL_SYMBOL(audio_route_apply_and_update_path);
+    LOAD_AHAL_SYMBOL(select_devices);
+#ifndef TARGET_LEGACY_UM
+    LOAD_AHAL_SYMBOL(compare_device_type);
+#endif
+#endif
+
+#undef LOAD_AHAL_SYMBOL
+
     *device = (hw_device_t*)lge_amplifier;
 
     return 0;
