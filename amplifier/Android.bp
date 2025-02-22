@@ -84,6 +84,7 @@ cc_library_shared {
         "libaudioroute",
         "libcutils",
         "libdl",
+        "libhardware",
         "liblog",
         "libtinyalsa",
     ],
