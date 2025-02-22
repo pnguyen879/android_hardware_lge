@@ -29,6 +29,7 @@ typedef struct lge_amplifier_device {
     struct audio_device* adev;
     struct audio_usecase* usecase_tx;
     struct pcm* pcm_out;
+    const struct hw_module_t* module_ahal;
     typeof(enable_snd_device)* enable_snd_device;
     typeof(enable_audio_route)* enable_audio_route;
     typeof(disable_snd_device)* disable_snd_device;
@@ -379,9 +380,15 @@ static int lge_amplifier_module_open(const hw_module_t* module, const char* name
     lge_amplifier->hifi_dac_enabled = false;
     lge_amplifier->hifi_dac_config_changed = false;
 
+    if (hw_get_module_by_class(AUDIO_HARDWARE_MODULE_ID, AUDIO_HARDWARE_MODULE_ID_PRIMARY,
+                               &lge_amplifier->module_ahal)) {
+        ALOGW("%s: Failed to load audio.primary", __func__);
+        return -ENODEV;
+    }
+
 #define LOAD_AHAL_SYMBOL(symbol)                                          \
     do {                                                                  \
-        lge_amplifier->symbol = dlsym(RTLD_NEXT, #symbol);                \
+        lge_amplifier->symbol = dlsym(lge_amplifier->module_ahal->dso, #symbol); \
         if (lge_amplifier->symbol == NULL) {                              \
             ALOGW("%s: %s not found (%s)", __func__, #symbol, dlerror()); \
             free(lge_amplifier);                                          \
