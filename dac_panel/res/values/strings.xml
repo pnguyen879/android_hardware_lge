@@ -1,60 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
 <resources>
-    <string name="summary_empty" translatable="false"></string>
+    <!-- App -->
+    <string name="dac_app_name">Hi-Fi Quad DAC</string>
 
-    <string name="quad_dac_app_name">Quad DAC Panel</string>
+    <!-- Main toggle -->
+    <string name="dac_switch_unavailable">Hi-Fi Quad DAC unavailable</string>
+    <string name="dac_switch_summary">Produces clearer, more detailed sound with less noise and distortion on wired headphones</string>
+    <string name="dac_settings_category_title">Settings</string>
 
-    <string name="quad_dac">Hi-Fi Quad DAC</string>
-    <string name="quad_dac_on">Quad DAC on</string>
-    <string name="quad_dac_off">Quad DAC off</string>
-    <string name="quad_dac_unavail">Quad DAC unavailable</string>
+    <!-- Hi-Fi mode -->
+    <string name="dac_mode_title">Hi-Fi Mode</string>
+    <string name="dac_mode_normal">Normal</string>
+    <string name="dac_mode_him">High Impedance</string>
+    <string name="dac_mode_aux_him">AUX High Impedance</string>
 
-    <string name="quad_dac_settings">Quad DAC Settings</string>
+    <!-- Sound preset -->
+    <string name="dac_preset_title">Sound preset</string>
+    <string name="dac_preset_normal">Normal</string>
+    <string name="dac_preset_enhanced">Enhanced</string>
+    <string name="dac_preset_detailed">Detailed</string>
+    <string name="dac_preset_live">Live</string>
+    <string name="dac_preset_bass">Bass</string>
 
-    <string name="quad_dac_balance">Balance</string>
-    <string name="quad_dac_balance_summary">Change the Left/Right balance</string>
+    <!-- Digital filter -->
+    <string name="dac_filter_title">Digital filter</string>
+    <string name="dac_filter_short">Short</string>
+    <string name="dac_filter_sharp">Sharp</string>
+    <string name="dac_filter_slow">Slow</string>
+    <string name="dac_filter_custom">Custom Filter</string>
+    <string name="dac_filter_custom_summary">Custom Filter - Allows the digital filter characteristics to be customized</string>
+    <string name="dac_filter_short_summary">Short - Produces a more spatial sound that is brought forward</string>
+    <string name="dac_filter_sharp_summary">Sharp - Produces a more natural sound</string>
+    <string name="dac_filter_slow_summary">Slow - Produces a clearer sound</string>
 
-    <string name="sound_preset">Sound preset</string>
+    <!-- Custom filter -->
+    <string name="dac_custom_filter_settings_title">Customizable Filter Settings</string>
+    <string name="dac_custom_filter_shape_title">Custom Filter Shape</string>
+    <string name="dac_custom_filter_shape_0">Fast roll-off</string>
+    <string name="dac_custom_filter_shape_1">Slow roll-off</string>
+    <string name="dac_custom_filter_shape_2">Minimum phase fast roll-off</string>
+    <string name="dac_custom_filter_shape_3">Minimum phase slow roll-off</string>
+    <string name="dac_custom_filter_shape_4">Apodizing fast roll-off</string>
+    <string name="dac_custom_filter_shape_5">Hybrid fast roll-off</string>
+    <string name="dac_custom_filter_shape_6">Brick wall</string>
+    <string name="dac_custom_filter_symmetry_title">Custom Filter Symmetry</string>
+    <string name="dac_custom_filter_symmetry_0">Sine Symmetry</string>
+    <string name="dac_custom_filter_symmetry_1">Cosine Symmetry</string>
+    <string name="dac_custom_filter_coeffs_title">Customizable Filter Coefficients</string>
+    <string name="dac_custom_filter_coeffs_summary">NOTE: If all coefficients are 0, audio will be muted</string>
+    <string name="dac_custom_filter_reset_coeffs">Reset Coefficients</string>
+    <string name="dac_custom_filter_coeff_summary">Coefficient %1$d: 0.%2$d</string>
 
-    <string name="sound_preset_normal">Normal</string>
-    <string name="sound_preset_enhanced">Enhanced</string>
-    <string name="sound_preset_detailed">Detailed</string>
-    <string name="sound_preset_live">Live</string>
-    <string name="sound_preset_bass">Bass</string>
+    <!-- Balance -->
+    <string name="dac_balance_title">Balance</string>
+    <string name="dac_balance_effects_note">Some effects may not work depending on the type of audio.</string>
+    <string name="dac_balance_left">Left</string>
+    <string name="dac_balance_right">Right</string>
+    <string name="dac_balance_value_db">%1$.1f dB</string>
 
-    <string name="digital_filter">Digital filter</string>
-
-    <string name="digital_filter_0">Short</string>
-    <string name="digital_filter_1">Sharp</string>
-    <string name="digital_filter_2">Slow</string>
-    <string name="digital_filter_3">Customizable Filter</string>
-
-    <string name="customizable_filter_settings">Customizable Filter Settings</string>
-
-    <string name="cf_shape">Custom Filter Shape</string>
-
-    <string name="cf_shape_0">Fast roll-off</string>
-    <string name="cf_shape_1">Slow roll-off</string>
-    <string name="cf_shape_2">Minimum phase fast roll-off</string>
-    <string name="cf_shape_3">Minimum phase slow roll-off</string>
-    <string name="cf_shape_4">Apodizing fast roll-off</string>
-    <string name="cf_shape_5">Hybrid fast roll-off</string>
-    <string name="cf_shape_6">Brick wall</string>
-
-    <string name="cf_symmetry">Custom Filter Symmetry</string>
-
-    <string name="cf_symmetry_0">Sine Symmetry</string>
-    <string name="cf_symmetry_1">Cosine Symmetry</string>
-
-    <string name="customizable_filter_coeffs">Customizable Filter Coefficients</string>
-    <string name="customizable_filter_coeffs_summary">NOTE: If all coefficients are 0, audio will be muted</string>
-
-    <string name="hifi_mode">HiFi mode</string>
-
-    <string name="hifi_mode_normal">Normal</string>
-    <string name="hifi_mode_him">High Impedance</string>
-    <string name="hifi_mode_aux-him">AUX High Impedance</string>
-
-    <string name="avc_volume">AVC Volume</string>
-    <string name="avc_volume_summary">Amplifies volume</string>
-
+    <!-- AVC Volume -->
+    <string name="dac_avc_volume_title">AVC Volume</string>
 </resources>
