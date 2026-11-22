@@ -1,25 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     android:sharedUserId="android.uid.system"
-    package="org.lineageos.settings.device.dac"
-    android:versionCode="6"
-    android:versionName="1.2.0">
+    package="org.lineageos.settings.device.dac">
 
     <uses-permission android:name="android.permission.INJECT_EVENTS"/>
     <uses-permission android:name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
     <application
-        android:icon="@mipmap/ic_launcher"
-        android:label="@string/quad_dac_app_name"
-        android:theme="@style/Theme.SubSettingsBase"
+        android:icon="@drawable/ic_dac"
+        android:label="@string/dac_app_name"
+        android:theme="@style/Theme.SubSettingsBase.Expressive"
         android:defaultToDeviceProtectedStorage="true"
         android:directBootAware="true">
 
 
         <activity
             android:name=".QuadDACPanelActivity"
-            android:label="@string/quad_dac"
+            android:label="@string/dac_app_name"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.android.settings.action.EXTRA_SETTINGS" />
@@ -27,19 +29,19 @@
             </intent-filter>
             <meta-data
                 android:name="com.android.settings.icon"
-                android:resource="@drawable/ic_quad_dac_icon" />
+                android:resource="@drawable/ic_dac" />
             <meta-data
                 android:name="com.android.settings.category"
                 android:value="com.android.settings.category.ia.sound" />
             <meta-data
                 android:name="com.android.settings.summary"
-                android:value="@string/summary_empty" />
+                android:value="@string/dac_switch_summary" />
         </activity>
 
         <service
             android:name=".QuadDACTileService"
-            android:icon="@drawable/ic_quad_dac_icon"
-            android:label="@string/quad_dac"
+            android:icon="@drawable/ic_dac"
+            android:label="@string/dac_app_name"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:exported="true">
 
