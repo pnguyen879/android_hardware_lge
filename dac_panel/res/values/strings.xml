@@ -1,37 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: The LineageOS Project
+    SPDX-License-Identifier: Apache-2.0
+-->
 <resources>
-    <string name="summary_empty" translatable="false"></string>
+    <!-- App -->
+    <string name="quad_dac_app_name">Hi-Fi Quad DAC</string>
+    <string name="quad_dac_settings">Settings</string>
 
-    <string name="quad_dac_app_name">Quad DAC Panel</string>
+    <!-- Main toggle -->
+    <string name="sp_hifi_quad_mode_title">Hi-Fi Quad DAC</string>
+    <string name="quad_dac_unavail">Hi-Fi Quad DAC unavailable</string>
+    <string name="sound_quality_hifi_summary">Optimize audio quality to be close to the original</string>
 
-    <string name="quad_dac">Hi-Fi Quad DAC</string>
-    <string name="quad_dac_on">Quad DAC on</string>
-    <string name="quad_dac_off">Quad DAC off</string>
-    <string name="quad_dac_unavail">Quad DAC unavailable</string>
+    <!-- Hi-Fi mode -->
+    <string name="sp_hifi_mode_title">Hi-Fi Mode</string>
+    <string name="hifi_mode_normal">Normal</string>
+    <string name="hifi_mode_him">High Impedance</string>
+    <string name="hifi_mode_aux-him">AUX High Impedance</string>
 
-    <string name="quad_dac_settings">Quad DAC Settings</string>
+    <!-- Sound preset -->
+    <string name="sp_hifi_sound_preset_title">Sound preset</string>
+    <string name="sp_hifi_sound_preset_normal">Normal</string>
+    <string name="sp_hifi_sound_preset_enhanced">Enhanced</string>
+    <string name="sp_hifi_sound_preset_detailed">Detailed</string>
+    <string name="sp_hifi_sound_preset_live">Live</string>
+    <string name="sp_hifi_sound_preset_bass">Bass</string>
 
-    <string name="quad_dac_balance">Balance</string>
-    <string name="quad_dac_balance_summary">Change the Left/Right balance</string>
+    <!-- Digital filter -->
+    <string name="sp_hifi_digital_filter_title">Digital filter</string>
+    <string name="sp_hifi_digital_filter_short">Short</string>
+    <string name="sp_hifi_digital_filter_sharp">Sharp</string>
+    <string name="sp_hifi_digital_filter_slow">Slow</string>
+    <string name="sp_hifi_digital_filter_custom">Custom Filter</string>
+    <string name="sp_hifi_digital_filter_custom_summary">Custom Filter - Allows the digital filter characteristics to be customized</string>
+    <string name="sp_hifi_digital_filter_short_summary">Short - Produces a more spatial sound that is brought forward</string>
+    <string name="sp_hifi_digital_filter_sharp_summary">Sharp - Produces a more natural sound</string>
+    <string name="sp_hifi_digital_filter_slow_summary">Slow - Produces a clearer sound</string>
 
-    <string name="sound_preset">Sound preset</string>
-
-    <string name="sound_preset_normal">Normal</string>
-    <string name="sound_preset_enhanced">Enhanced</string>
-    <string name="sound_preset_detailed">Detailed</string>
-    <string name="sound_preset_live">Live</string>
-    <string name="sound_preset_bass">Bass</string>
-
-    <string name="digital_filter">Digital filter</string>
-
-    <string name="digital_filter_0">Short</string>
-    <string name="digital_filter_1">Sharp</string>
-    <string name="digital_filter_2">Slow</string>
-    <string name="digital_filter_3">Customizable Filter</string>
-
+    <!-- Custom filter -->
     <string name="customizable_filter_settings">Customizable Filter Settings</string>
-
     <string name="cf_shape">Custom Filter Shape</string>
-
     <string name="cf_shape_0">Fast roll-off</string>
     <string name="cf_shape_1">Slow roll-off</string>
     <string name="cf_shape_2">Minimum phase fast roll-off</string>
@@ -39,22 +48,22 @@
     <string name="cf_shape_4">Apodizing fast roll-off</string>
     <string name="cf_shape_5">Hybrid fast roll-off</string>
     <string name="cf_shape_6">Brick wall</string>
-
     <string name="cf_symmetry">Custom Filter Symmetry</string>
-
     <string name="cf_symmetry_0">Sine Symmetry</string>
     <string name="cf_symmetry_1">Cosine Symmetry</string>
-
     <string name="customizable_filter_coeffs">Customizable Filter Coefficients</string>
     <string name="customizable_filter_coeffs_summary">NOTE: If all coefficients are 0, audio will be muted</string>
+    <string name="reset_filter_coefficients">Reset Coefficients</string>
+    <string name="coefficient_summary">Coefficient %1$d: 0.%2$d</string>
 
-    <string name="hifi_mode">HiFi mode</string>
+    <!-- Balance -->
+    <string name="quad_dac_balance">Balance</string>
+    <string name="quad_dac_balance_effects_note">Some effects may not work depending on the type of audio.</string>
+    <string name="balance_left">Left</string>
+    <string name="balance_right">Right</string>
+    <string name="balance_value_db">%1$.1f dB</string>
 
-    <string name="hifi_mode_normal">Normal</string>
-    <string name="hifi_mode_him">High Impedance</string>
-    <string name="hifi_mode_aux-him">AUX High Impedance</string>
-
+    <!-- AVC -->
     <string name="avc_volume">AVC Volume</string>
     <string name="avc_volume_summary">Amplifies volume</string>
-
 </resources>
