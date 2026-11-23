@@ -1,0 +1,28 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "vendor.lge.hardware.dac-service",
+    vintf_fragments: ["vendor.lge.hardware.dac-service.xml"],
+    init_rc: ["vendor.lge.hardware.dac-service.rc"],
+    relative_install_path: "hw",
+    srcs: [
+        "DacControl.cpp",
+        "service.cpp",
+    ],
+    vendor: true,
+    shared_libs: [
+        "libbase",
+        "libbinder",
+        "libbinder_ndk",
+        "libcutils",
+        "libhidlbase",
+        "libutils",
+        "android.hardware.audio@5.0",
+        "android.hardware.audio@6.0",
+        "android.hardware.audio@7.0",
+        "vendor.lge.hardware.dac-V1-ndk",
+    ],
+}
