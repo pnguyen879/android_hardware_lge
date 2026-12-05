@@ -49,21 +49,21 @@ class QuadDACTileService : TileService() {
     private fun setTileActive() {
         val quaddactile = qsTile
         quaddactile.state = Tile.STATE_ACTIVE
-        quaddactile.label = resources.getString(R.string.sp_hifi_quad_mode_title)
+        quaddactile.label = resources.getString(R.string.dac_app_name)
         quaddactile.updateTile()
     }
 
     private fun setTileInactive() {
         val quaddactile = qsTile
         quaddactile.state = Tile.STATE_INACTIVE
-        quaddactile.label = resources.getString(R.string.sp_hifi_quad_mode_title)
+        quaddactile.label = resources.getString(R.string.dac_app_name)
         quaddactile.updateTile()
     }
 
     private fun setTileUnavailable() {
         val quaddactile = qsTile
         quaddactile.state = Tile.STATE_UNAVAILABLE
-        quaddactile.label = resources.getString(R.string.quad_dac_unavail)
+        quaddactile.label = resources.getString(R.string.dac_switch_unavailable)
         quaddactile.updateTile()
     }
 

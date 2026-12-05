@@ -342,15 +342,15 @@ class QuadDACPanelFragment : SettingsBasePreferenceFragment(), OnPreferenceChang
     private fun updateDigitalFilterSummary(filter: Int) {
         digital_filter_list.summary =
             when (filter) {
-                0 -> getString(R.string.sp_hifi_digital_filter_short_summary)
-                1 -> getString(R.string.sp_hifi_digital_filter_sharp_summary)
-                2 -> getString(R.string.sp_hifi_digital_filter_slow_summary)
-                else -> getString(R.string.sp_hifi_digital_filter_custom_summary)
+                0 -> getString(R.string.dac_filter_short_summary)
+                1 -> getString(R.string.dac_filter_sharp_summary)
+                2 -> getString(R.string.dac_filter_slow_summary)
+                else -> getString(R.string.dac_filter_custom_summary)
             }
     }
 
     private fun balanceSummary(value: Int): String =
-        getString(R.string.balance_value_db, value / 2.0)
+        getString(R.string.dac_balance_value_db, value / 2.0)
 
     private fun resetFilterCoefficients() {
         try {
@@ -445,7 +445,7 @@ class QuadDACPanelFragment : SettingsBasePreferenceFragment(), OnPreferenceChang
         fun setCoeffSummary(context: Context, index: Int, value: Int) {
             custom_filter_coeffs[index]!!.value = value
             custom_filter_coeffs[index]!!.summary =
-                context.getString(R.string.coefficient_summary, index, value)
+                context.getString(R.string.dac_custom_filter_coeff_summary, index, value)
         }
     }
 }

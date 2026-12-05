@@ -6,20 +6,20 @@
 <androidx.preference.PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:title="@string/sp_hifi_quad_mode_title">
+    android:title="@string/dac_app_name">
 
     <androidx.preference.SwitchPreferenceCompat
         app:key="quaddac_switch"
-        app:title="@string/sp_hifi_quad_mode_title"
-        app:summary="@string/sound_quality_hifi_summary"
+        app:title="@string/dac_app_name"
+        app:summary="@string/dac_switch_summary"
         app:isPreferenceVisible="false" />
 
     <androidx.preference.PreferenceCategory
-        app:title="@string/quad_dac_settings" >
+        app:title="@string/dac_settings_category_title" >
 
         <androidx.preference.ListPreference
             app:key="hifi_mode_dropdown"
-            app:title="@string/sp_hifi_mode_title"
+            app:title="@string/dac_mode_title"
             app:useSimpleSummaryProvider="true"
             app:entries="@array/hifi_mode_entry_values"
             app:entryValues="@array/hifi_mode_entry_values"
@@ -27,8 +27,7 @@
 
         <com.android.settingslib.widget.SliderPreference
             app:key="avc_volume_seekbar"
-            app:title="@string/avc_volume"
-            app:summary="@string/avc_volume_summary"
+            app:title="@string/dac_avc_volume_title"
             app:showSeekBarValue="true"
             app:min="-24"
             android:max="0"
@@ -37,7 +36,7 @@
 
         <androidx.preference.ListPreference
             app:key="sound_preset_dropdown"
-            app:title="@string/sp_hifi_sound_preset_title"
+            app:title="@string/dac_preset_title"
             app:useSimpleSummaryProvider="true"
             app:entries="@array/sound_preset_entry_values"
             app:entryValues="@array/sound_preset_entry_values"
@@ -45,7 +44,7 @@
 
         <androidx.preference.ListPreference
             app:key="digital_filter_dropdown"
-            app:title="@string/sp_hifi_digital_filter_title"
+            app:title="@string/dac_filter_title"
             app:entries="@array/digital_filter_entry_values"
             app:entryValues="@array/digital_filter_entry_values"
             app:isPreferenceVisible="false" />
@@ -55,19 +54,19 @@
     <!-- Customizable filter category -->
     <androidx.preference.PreferenceCategory
         app:key="custom_filter_settings_category"
-        app:title="@string/customizable_filter_settings"
+        app:title="@string/dac_custom_filter_settings_title"
         app:isPreferenceVisible="false">
 
         <androidx.preference.ListPreference
             app:key="custom_filter_shape"
-            app:title="@string/cf_shape"
+            app:title="@string/dac_custom_filter_shape_title"
             app:useSimpleSummaryProvider="true"
             app:entries="@array/custom_filter_shapes"
             app:entryValues="@array/custom_filter_shapes" />
 
         <androidx.preference.ListPreference
             app:key="custom_filter_symmetry"
-            app:title="@string/cf_symmetry"
+            app:title="@string/dac_custom_filter_symmetry_title"
             app:useSimpleSummaryProvider="true"
             app:entries="@array/custom_filter_symmetries"
             app:entryValues="@array/custom_filter_symmetries" />
@@ -77,9 +76,9 @@
     <!-- These ones really need their own category to keep things more organized -->
     <androidx.preference.PreferenceCategory
         app:key="custom_filter_coeffs_category"
-        app:title="@string/customizable_filter_coeffs"
+        app:title="@string/dac_custom_filter_coeffs_title"
         app:isPreferenceVisible="false"
-        app:summary="@string/customizable_filter_coeffs_summary">
+        app:summary="@string/dac_custom_filter_coeffs_summary">
 
         <!-- Tons of coefficient seekbars BEGIN -->
         <com.android.settingslib.widget.SliderPreference
@@ -186,28 +185,28 @@
         <com.android.settingslib.widget.ButtonPreference
             android:key="reset_coefficients"
             android:gravity="center"
-            android:title="@string/reset_filter_coefficients" />
+            android:title="@string/dac_custom_filter_reset_coeffs" />
 
     </androidx.preference.PreferenceCategory>
 
     <androidx.preference.PreferenceCategory
-        app:title="@string/quad_dac_balance" >
+        app:title="@string/dac_balance_title" >
 
         <com.android.settingslib.widget.SliderPreference
             app:key="balance_left"
-            app:title="@string/balance_left"
+            app:title="@string/dac_balance_left"
             app:showSeekBarValue="false"
             app:isPreferenceVisible="false" />
 
         <com.android.settingslib.widget.SliderPreference
             app:key="balance_right"
-            app:title="@string/balance_right"
+            app:title="@string/dac_balance_right"
             app:showSeekBarValue="false"
             app:isPreferenceVisible="false" />
 
         <androidx.preference.Preference
             app:key="balance_effects_note"
-            app:summary="@string/quad_dac_balance_effects_note"
+            app:summary="@string/dac_balance_effects_note"
             app:selectable="false"
             app:isPreferenceVisible="false" />
 
