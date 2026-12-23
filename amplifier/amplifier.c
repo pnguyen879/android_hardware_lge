@@ -38,10 +38,12 @@ typedef struct lge_amplifier_device {
     typeof(get_usecase_from_list)* get_usecase_from_list;
     typeof(platform_set_snd_device_backend)* platform_set_snd_device_backend;
     typeof(audio_route_apply_and_update_path)* audio_route_apply_and_update_path;
+    typeof(audio_route_reset_and_update_path)* audio_route_reset_and_update_path;
     typeof(select_devices)* select_devices;
     typeof(compare_device_type)* compare_device_type;
     bool hifi_dac_enabled;
     bool hifi_dac_config_changed;
+    bool hifi_dac_path_applied;
 } lge_amplifier_device_t;
 
 #ifdef SUPPORT_EXT_AMPLIFIER
@@ -201,10 +203,11 @@ static int lge_amplifier_set_output_devices(struct amplifier_device* device, uin
     /*
      * The flag above is only set when the switch originates from our own
      * set_parameters(). Other callers still have to be served whenever the
-     * currently applied path does not match the requested one, otherwise the
-     * first routing after boot never brings the DAC up.
+     * currently applied path does not match the requested one. Nothing is
+     * applied yet on the first routing, so neither HiFi nor bypass may be
+     * skipped there.
      */
-    if (!lge_amplifier->hifi_dac_config_changed &&
+    if (lge_amplifier->hifi_dac_path_applied && !lge_amplifier->hifi_dac_config_changed &&
         want_to_enable_hifi_dac == lge_amplifier->hifi_dac_enabled) {
         ALOGD("%s: Hi-Fi DAC config unchanged.", __func__);
         return 0;
@@ -222,10 +225,14 @@ static int lge_amplifier_set_output_devices(struct amplifier_device* device, uin
     else {
         lge_amplifier->platform_set_snd_device_backend(SND_DEVICE_OUT_HEADPHONES, DEFAULT_BACKEND,
                                                        DEFAULT_INTERFACE);
+        // Fully leave Quad DAC mode: undo the HiFi path before applying bypass
+        lge_amplifier->audio_route_reset_and_update_path(lge_amplifier->adev->audio_route,
+                                                         ESS_HIFI_MODE_MIXER_PATH);
         lge_amplifier->audio_route_apply_and_update_path(lge_amplifier->adev->audio_route,
                                                          ESS_BYPASS_MODE_MIXER_PATH);
         lge_amplifier->hifi_dac_enabled = false;
     }
+    lge_amplifier->hifi_dac_path_applied = true;
     return 0;
 }
 
@@ -267,7 +274,8 @@ static int lge_amplifier_set_parameters(struct amplifier_device* device, struct 
     err = str_parms_get_str(parms, "hifi_dac", value, sizeof(value));
     if (err >= 0) {
         if (!strncmp(value, "on", 2)) {
-            if (lge_amplifier->hifi_dac_enabled) {
+            if (lge_amplifier->hifi_dac_enabled &&
+                property_get_bool("persist.vendor.audio.hifi.enabled", false)) {
                 ALOGD("%s: already enabled!", __func__);
                 ret = -EINVAL;
                 goto done;
@@ -275,7 +283,8 @@ static int lge_amplifier_set_parameters(struct amplifier_device* device, struct 
             ALOGD("%s: enabling Hi-Fi Quad DAC.", __func__);
             property_set("persist.vendor.audio.hifi.enabled", "true");
         } else if (!strncmp(value, "off", 3)) {
-            if (!lge_amplifier->hifi_dac_enabled) {
+            if (!lge_amplifier->hifi_dac_enabled &&
+                !property_get_bool("persist.vendor.audio.hifi.enabled", false)) {
                 ALOGD("%s: already disabled!", __func__);
                 ret = -EINVAL;
                 goto done;
@@ -318,6 +327,11 @@ static int lge_amplifier_set_parameters(struct amplifier_device* device, struct 
                 usecase->stream.out->stream_config_changed = false;
                 goto done;
             }
+        }
+
+        // Nothing is playing on headphones, so do not wait for a stream to leave Quad DAC mode
+        if (!strncmp(value, "off", 3)) {
+            lge_amplifier_set_output_devices(device, SND_DEVICE_OUT_HEADPHONES);
         }
     }
 done:
@@ -407,6 +421,7 @@ static int lge_amplifier_module_open(const hw_module_t* module, const char* name
 #ifdef SUPPORT_HIFI_QUAD_DAC
     LOAD_AHAL_SYMBOL(platform_set_snd_device_backend);
     LOAD_AHAL_SYMBOL(audio_route_apply_and_update_path);
+    LOAD_AHAL_SYMBOL(audio_route_reset_and_update_path);
     LOAD_AHAL_SYMBOL(select_devices);
 #ifndef TARGET_LEGACY_UM
     LOAD_AHAL_SYMBOL(compare_device_type);
